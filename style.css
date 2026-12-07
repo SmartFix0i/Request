@@ -32,7 +32,9 @@ body {
 }
 
 @keyframes atmosphere {
-    to { background-position: 100% 70%; }
+    to {
+        background-position: 100% 70%;
+    }
 }
 
 body::before {
@@ -150,6 +152,7 @@ button {
     border-radius: 50px;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:hover {
@@ -365,29 +368,5 @@ textarea {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
-    }
-}
-
-
-/* NO BUTTON MOVEMENT FIX */
-
-#noBtn {
-    position: relative;
-    z-index: 10;
-    transition: left 0.2s ease, top 0.2s ease;
-    max-width: 100%;
-}
-
-/* Jab JavaScript button ko move kare */
-#noBtn.moving {
-    position: fixed;
-    z-index: 9999;
-}
-
-/* Mobile fix */
-@media (max-width: 480px) {
-    #noBtn {
-        font-size: 14px;
-        padding: 13px 24px;
     }
 }
