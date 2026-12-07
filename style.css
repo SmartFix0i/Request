@@ -1,16 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-:root {
-    --navy: #020b20;
-    --navy-soft: #071a3b;
-    --blue: #087cff;
-    --cyan: #00d9ff;
-    --ice: #e8f7ff;
-    --muted: #a9c9ed;
-    --gold: #f7d68a;
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -25,33 +15,8 @@ body {
         radial-gradient(ellipse at 88% 24%, rgba(0,217,255,.13), transparent 30%),
         radial-gradient(ellipse at 50% 100%, rgba(0,80,210,.20), transparent 42%),
         linear-gradient(135deg,#010611,#03112b 42%,#061d42 72%,#010817);
-    background-size: 150% 150%;
-    animation: atmosphere 18s ease-in-out infinite alternate;
-    color: var(--ice);
+    color: #e8f7ff;
     overflow-x: hidden;
-}
-
-@keyframes atmosphere {
-    to {
-        background-position: 100% 70%;
-    }
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: .35;
-    background-image:
-        radial-gradient(2px 2px at 8% 18%,#eafaff 99%,transparent),
-        radial-gradient(1px 1px at 21% 74%,#00d9ff 99%,transparent),
-        radial-gradient(2px 2px at 38% 32%,#fff 99%,transparent),
-        radial-gradient(1px 1px at 57% 12%,#6dbbff 99%,transparent),
-        radial-gradient(2px 2px at 74% 63%,#00d9ff 99%,transparent),
-        radial-gradient(1px 1px at 91% 28%,#fff 99%,transparent);
-    background-size: 340px 340px;
 }
 
 .container {
@@ -60,8 +25,6 @@ body::before {
     justify-content: center;
     align-items: center;
     padding: 24px;
-    position: relative;
-    z-index: 2;
 }
 
 .hidden {
@@ -71,46 +34,21 @@ body::before {
 .card {
     width: 100%;
     max-width: 520px;
-    background: linear-gradient(
-        145deg,
-        rgba(7,48,100,.88),
-        rgba(2,13,35,.94)
-    );
+    background: rgba(3, 24, 57, 0.92);
     padding: 40px 30px;
     border-radius: 28px;
     text-align: center;
-    box-shadow:
-        0 25px 85px rgba(0,0,0,.46),
-        0 0 35px rgba(0,112,255,.18);
-    border: 1px solid rgba(0,190,255,.36);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 50px rgba(0, 100, 220, 0.22);
+    border: 1px solid rgba(0, 190, 255, 0.35);
     animation: appear 0.7s ease;
     position: relative;
     z-index: 2;
-}
-
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #00d9ff,
-        #398cff,
-        transparent
-    );
 }
 
 .emoji {
     font-size: 65px;
     margin-bottom: 18px;
     animation: heartbeat 1.5s infinite;
-    filter: drop-shadow(0 0 18px rgba(0,217,255,.35));
 }
 
 .small-text {
@@ -123,12 +61,11 @@ h1 {
     font-size: clamp(25px, 5vw, 36px);
     line-height: 1.4;
     margin-bottom: 18px;
-    color: #d9f7ff;
-    text-shadow: 0 0 22px rgba(0,174,255,.24);
+    color: #00d9ff;
 }
 
 .description {
-    color: #c8e4ff;
+    color: #b9dafa;
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 28px;
@@ -152,7 +89,6 @@ button {
     border-radius: 50px;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
-    -webkit-tap-highlight-color: transparent;
 }
 
 button:hover {
@@ -162,27 +98,19 @@ button:hover {
 #yesBtn,
 .submit-btn,
 #restartBtn {
-    background: linear-gradient(
-        105deg,
-        #e5fbff,
-        #69e5ff 42%,
-        #299cff
-    );
+    background: linear-gradient(135deg, #00d9ff, #087cff);
     color: #00152e;
-    box-shadow:
-        0 0 18px rgba(0,174,255,.30),
-        0 7px 18px rgba(0,95,255,.22);
-    border: 1px solid rgba(112,226,255,.65);
+    box-shadow: 0 7px 18px rgba(0, 174, 255, 0.3);
 }
 
 #yesBtn:hover,
 .submit-btn:hover,
 #restartBtn:hover {
-    box-shadow: 0 0 30px rgba(0,217,255,.5);
+    box-shadow: 0 10px 25px rgba(0, 217, 255, 0.4);
 }
 
 #noBtn {
-    background: linear-gradient(135deg,#102b50,#173e69);
+    background: #102b50;
     color: #c8e4ff;
     border: 1px solid rgba(0,190,255,.32);
 }
@@ -214,7 +142,7 @@ label {
     font-size: 14px;
     font-weight: 600;
     margin-top: 8px;
-    color: #8ddfff;
+    color: #62dfff;
 }
 
 input,
@@ -224,8 +152,8 @@ textarea {
     padding: 14px;
     font-family: inherit;
     font-size: 14px;
-    color: var(--ice);
-    background: rgba(3,24,57,.9);
+    color: #e8f7ff;
+    background: #071a3b;
     border: 1px solid rgba(0,190,255,.32);
     border-radius: 12px;
     outline: none;
@@ -240,7 +168,7 @@ input:focus,
 select:focus,
 textarea:focus {
     border-color: #00d9ff;
-    box-shadow: 0 0 0 3px rgba(0,217,255,.12);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
 }
 
 select option {
@@ -258,7 +186,7 @@ textarea {
 }
 
 .summary {
-    background: linear-gradient(145deg,#071f46,#04132d);
+    background: #071f46;
     border: 1px solid rgba(0,190,255,.36);
     border-radius: 16px;
     padding: 20px;
@@ -267,7 +195,6 @@ textarea {
     line-height: 2;
     overflow-wrap: anywhere;
     color: #dcecff;
-    box-shadow: 0 0 25px rgba(0,112,255,.10);
 }
 
 .summary p {
@@ -293,9 +220,8 @@ textarea {
 .heart {
     position: absolute;
     bottom: -40px;
-    color: rgba(0,217,255,.65);
+    color: rgba(0, 217, 255, 0.55);
     animation: floatUp linear forwards;
-    text-shadow: 0 0 12px rgba(0,217,255,.5);
 }
 
 @keyframes floatUp {
@@ -360,13 +286,5 @@ textarea {
 
     .date-card {
         padding: 26px 18px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
     }
 }
