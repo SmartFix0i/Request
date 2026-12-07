@@ -1,4 +1,15 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #020b20;
+    --navy-soft: #071a3b;
+    --blue: #087cff;
+    --cyan: #00d9ff;
+    --ice: #e8f7ff;
+    --muted: #a9c9ed;
+    --gold: #f7d68a;
+}
 
 * {
     margin: 0;
@@ -9,14 +20,36 @@
 body {
     font-family: 'Poppins', sans-serif;
     min-height: 100vh;
-    background: linear-gradient(
-        135deg,
-        #ffe0ec,
-        #fff0f5,
-        #ffd6e7
-    );
-    color: #6b2145;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(0,104,255,.23), transparent 34%),
+        radial-gradient(ellipse at 88% 24%, rgba(0,217,255,.13), transparent 30%),
+        radial-gradient(ellipse at 50% 100%, rgba(0,80,210,.20), transparent 42%),
+        linear-gradient(135deg,#010611,#03112b 42%,#061d42 72%,#010817);
+    background-size: 150% 150%;
+    animation: atmosphere 18s ease-in-out infinite alternate;
+    color: var(--ice);
     overflow-x: hidden;
+}
+
+@keyframes atmosphere {
+    to { background-position: 100% 70%; }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .35;
+    background-image:
+        radial-gradient(2px 2px at 8% 18%,#eafaff 99%,transparent),
+        radial-gradient(1px 1px at 21% 74%,#00d9ff 99%,transparent),
+        radial-gradient(2px 2px at 38% 32%,#fff 99%,transparent),
+        radial-gradient(1px 1px at 57% 12%,#6dbbff 99%,transparent),
+        radial-gradient(2px 2px at 74% 63%,#00d9ff 99%,transparent),
+        radial-gradient(1px 1px at 91% 28%,#fff 99%,transparent);
+    background-size: 340px 340px;
 }
 
 .container {
@@ -25,6 +58,8 @@ body {
     justify-content: center;
     align-items: center;
     padding: 24px;
+    position: relative;
+    z-index: 2;
 }
 
 .hidden {
@@ -34,26 +69,51 @@ body {
 .card {
     width: 100%;
     max-width: 520px;
-    background: rgba(255, 255, 255, 0.88);
+    background: linear-gradient(
+        145deg,
+        rgba(7,48,100,.88),
+        rgba(2,13,35,.94)
+    );
     padding: 40px 30px;
     border-radius: 28px;
     text-align: center;
-    box-shadow: 0 15px 50px rgba(190, 65, 115, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 25px 85px rgba(0,0,0,.46),
+        0 0 35px rgba(0,112,255,.18);
+    border: 1px solid rgba(0,190,255,.36);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     animation: appear 0.7s ease;
     position: relative;
     z-index: 2;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00d9ff,
+        #398cff,
+        transparent
+    );
 }
 
 .emoji {
     font-size: 65px;
     margin-bottom: 18px;
     animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 18px rgba(0,217,255,.35));
 }
 
 .small-text {
     font-size: 14px;
-    color: #b75a83;
+    color: #62dfff;
     margin-bottom: 12px;
 }
 
@@ -61,11 +121,12 @@ h1 {
     font-size: clamp(25px, 5vw, 36px);
     line-height: 1.4;
     margin-bottom: 18px;
-    color: #c43c76;
+    color: #d9f7ff;
+    text-shadow: 0 0 22px rgba(0,174,255,.24);
 }
 
 .description {
-    color: #8b5570;
+    color: #c8e4ff;
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 28px;
@@ -98,26 +159,35 @@ button:hover {
 #yesBtn,
 .submit-btn,
 #restartBtn {
-    background: linear-gradient(135deg, #ff4f93, #e72e78);
-    color: white;
-    box-shadow: 0 7px 18px rgba(231, 46, 120, 0.25);
+    background: linear-gradient(
+        105deg,
+        #e5fbff,
+        #69e5ff 42%,
+        #299cff
+    );
+    color: #00152e;
+    box-shadow:
+        0 0 18px rgba(0,174,255,.30),
+        0 7px 18px rgba(0,95,255,.22);
+    border: 1px solid rgba(112,226,255,.65);
 }
 
 #yesBtn:hover,
 .submit-btn:hover,
 #restartBtn:hover {
-    box-shadow: 0 10px 25px rgba(231, 46, 120, 0.4);
+    box-shadow: 0 0 30px rgba(0,217,255,.5);
 }
 
 #noBtn {
-    background: #f4e6ec;
-    color: #a64d73;
+    background: linear-gradient(135deg,#102b50,#173e69);
+    color: #c8e4ff;
+    border: 1px solid rgba(0,190,255,.32);
 }
 
 .hint {
     margin-top: 24px;
     font-size: 13px;
-    color: #c07898;
+    color: #8eb8e8;
 }
 
 .date-card {
@@ -141,7 +211,7 @@ label {
     font-size: 14px;
     font-weight: 600;
     margin-top: 8px;
-    color: #8f315c;
+    color: #8ddfff;
 }
 
 input,
@@ -151,18 +221,28 @@ textarea {
     padding: 14px;
     font-family: inherit;
     font-size: 14px;
-    color: #6b2145;
-    background: #fff8fb;
-    border: 1px solid #f3c4d8;
+    color: var(--ice);
+    background: rgba(3,24,57,.9);
+    border: 1px solid rgba(0,190,255,.32);
     border-radius: 12px;
     outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #7598c5;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #ff4f93;
-    box-shadow: 0 0 0 3px rgba(255, 79, 147, 0.1);
+    border-color: #00d9ff;
+    box-shadow: 0 0 0 3px rgba(0,217,255,.12);
+}
+
+select option {
+    background: #071a3b;
+    color: #e8f7ff;
 }
 
 textarea {
@@ -175,14 +255,16 @@ textarea {
 }
 
 .summary {
-    background: #fff1f7;
-    border: 1px solid #f8d0e0;
+    background: linear-gradient(145deg,#071f46,#04132d);
+    border: 1px solid rgba(0,190,255,.36);
     border-radius: 16px;
     padding: 20px;
     margin: 24px 0;
     text-align: left;
     line-height: 2;
     overflow-wrap: anywhere;
+    color: #dcecff;
+    box-shadow: 0 0 25px rgba(0,112,255,.10);
 }
 
 .summary p {
@@ -208,8 +290,9 @@ textarea {
 .heart {
     position: absolute;
     bottom: -40px;
-    color: rgba(255, 79, 147, 0.45);
+    color: rgba(0,217,255,.65);
     animation: floatUp linear forwards;
+    text-shadow: 0 0 12px rgba(0,217,255,.5);
 }
 
 @keyframes floatUp {
@@ -274,5 +357,37 @@ textarea {
 
     .date-card {
         padding: 26px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* NO BUTTON MOVEMENT FIX */
+
+#noBtn {
+    position: relative;
+    z-index: 10;
+    transition: left 0.2s ease, top 0.2s ease;
+    max-width: 100%;
+}
+
+/* Jab JavaScript button ko move kare */
+#noBtn.moving {
+    position: fixed;
+    z-index: 9999;
+}
+
+/* Mobile fix */
+@media (max-width: 480px) {
+    #noBtn {
+        font-size: 14px;
+        padding: 13px 24px;
     }
 }
